@@ -1,0 +1,10 @@
+build/
+results/
+*.ppk
+*.pem
+*.key
+.env
+__pycache__/
+*.aux
+*.log
+*.out
