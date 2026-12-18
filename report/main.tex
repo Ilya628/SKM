@@ -16,6 +16,16 @@
 \date{}
 \begin{document}
 \maketitle
+\begingroup
+\renewcommand{\contentsname}{Оглавление}
+\small
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\l@section}[2]{\addvspace{3pt}\@dottedtocline{1}{0em}{2.4em}{\textbf{#1}}{\textbf{#2}}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
 \section{Математическая постановка задачи}
 \subsection{Общая постановка}
 Рассматривается область $D\subset\mathbb{R}^2$, ограниченная
