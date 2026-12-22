@@ -1,0 +1,7 @@
+stage,processes,threads,iterations,solve_seconds,program_seconds,status
+seq,1,1,,,,TERM_RUNLIMIT
+openmp,1,160,100,48.0819901,53.7603469,DONE
+mpi,20,1,100,49.28753,55.2739429,DONE
+hybrid,20,8,100,46.3795061,49.4431961,DONE
+cuda,1,1,100,7.81221294,8.05116487,DONE
+cuda,2,1,100,3.95774676,4.26769686,DONE

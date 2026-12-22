@@ -1,0 +1,159 @@
+Толстобров Илья Андреевич, группа 214
+Вариант 19. Команды для IBM Polus
+
+Команды восстановлены по журналам LSF, сохранённым планам и скриптам.
+Рабочий каталог — корень распакованного архива. Пути к рабочим копиям
+приведены относительно него. Для двух серий сохранены соответствующие
+версии run_stages_polus.py в scripts/cpu и scripts/gpu. Исправлен только
+путь к корню проекта с учётом вложенности этих каталогов.
+
+module load SpectrumMPI/10.1.0
+export OMPI_CC=gcc
+
+1. Основная серия CPU, задания 1660185–1660234
+
+python3 scripts/cpu/run_stages_polus.py --stage cpu --repeats 10 --submit
+
+2. Проверка решений на сетке 80×80, задание 1660235
+
+Для проверки использовались исполняемые файлы build/seq, build/omp,
+build/mpi, build/hybrid и stage4_cuda/build/poisson_cuda. Ниже приведены
+команды сборки с флагами соответствующих версий из журналов и именами
+выходных файлов из скрипта проверки. Каталоги build и results должны существовать.
+
+gcc -std=c11 -O3 -Wall -Wextra stage1_openmp/src/poisson.c -o build/seq -lm
+gcc -std=c11 -O3 -Wall -Wextra -fopenmp stage1_openmp/src/poisson.c -o build/omp -lm
+mpicc -std=c11 -O3 -Wall -Wextra stage2_mpi/src/poisson_mpi.c -o build/mpi -lm
+mpicc -std=c11 -O3 -Wall -Wextra -fopenmp stage3_hybrid/src/poisson_hybrid.c -o build/hybrid -lm
+make -C stage4_cuda ARCH=sm_60 HOST_COMP=mpicc
+
+Команда внутри задания LSF на узле с двумя GPU
+/bin/bash scripts/check_polus_all.sh
+
+3. Основная серия GPU и её последовательная база, задания 1660246–1660257
+
+python3 scripts/gpu/run_stages_polus.py --stage cuda --gpu-queue normal --repeats 10 --dependency 1660235 --submit
+
+1660235 — исторический номер задания проверки из плана GPU.
+При воспроизведении вместо него нужен номер собственной проверки.
+
+4. Сетка 13000×19500, задание 1668712
+
+В очереди normal выделены два слота и две GPU на одном узле на срок до 20 минут.
+Команда внутри задания LSF
+/bin/bash scripts/run_gpu_large_direct.sh
+
+Три замера для каждой конфигурации, по 1000 итераций. Использовалась та же
+сборка stage4_cuda. Команды из цикла после подстановки числа процессов
+mpiexec -n 1 ./stage4_cuda/build/poisson_cuda --nx 13000 --ny 19500 --benchmark-iterations 1000
+mpiexec -n 2 ./stage4_cuda/build/poisson_cuda --nx 13000 --ny 19500 --benchmark-iterations 1000
+
+5. Расшифровка команд основной серии
+
+Ниже приведены команды, которые выполняют скрипты из пунктов 1 и 3.
+Повторно запускать их вручную не требуется. Для каждой конфигурации
+показана команда измерения. В каждом задании перед измерениями выполнялся
+прогрев той же командой. Для отдельного профиля скрипт добавлял --profile,
+для сохранения решения на 80×80 добавлял --output с именем CSV.
+Профили и прогрев не входят в десять измерений. Для каждого запуска
+OMP_NUM_THREADS равно числу потоков, по умолчанию 1. В окружении заданы
+OMP_DYNAMIC=FALSE, OMP_THREAD_LIMIT=160, OMP_PROC_BIND=FALSE, LC_ALL=C.
+Для основных серий задания создавал bsub в очереди normal с лимитом 00:20.
+Выделялось 20 слотов на одном узле, для 32 процессов MPI — 32 слота
+с ограничением до 20 на узел. Для CUDA задан режим exclusive_process.
+
+
+CPU · 47 конфигураций
+D=results/stages_20261215_225823
+mpicc -std=c11 -O3 -Wall -Wextra -fopenmp $D/hybrid.c -o $D/bin/hybrid -lm
+mpicc -std=c11 -O3 -Wall -Wextra $D/mpi.c -o $D/bin/mpi -lm
+gcc -std=c11 -O3 -Wall -Wextra -fopenmp $D/openmp.c -o $D/bin/openmp -lm
+gcc -std=c11 -O3 -Wall -Wextra $D/seq.c -o $D/bin/seq -lm
+
+$D/bin/seq --nx 80 --ny 80
+$D/bin/openmp --nx 80 --ny 80 --threads 1
+$D/bin/openmp --nx 80 --ny 80 --threads 4
+$D/bin/openmp --nx 80 --ny 80 --threads 16
+mpiexec -n 1 $D/bin/mpi --nx 80 --ny 80
+mpiexec -n 2 $D/bin/mpi --nx 80 --ny 80
+mpiexec -n 4 $D/bin/mpi --nx 80 --ny 80
+mpiexec -n 1 $D/bin/hybrid --nx 80 --ny 80 --threads 4
+mpiexec -n 2 $D/bin/hybrid --nx 80 --ny 80 --threads 4
+$D/bin/seq --nx 400 --ny 600
+$D/bin/openmp --nx 400 --ny 600 --threads 1
+$D/bin/openmp --nx 400 --ny 600 --threads 2
+$D/bin/openmp --nx 400 --ny 600 --threads 4
+$D/bin/openmp --nx 400 --ny 600 --threads 8
+$D/bin/openmp --nx 400 --ny 600 --threads 16
+$D/bin/openmp --nx 400 --ny 600 --threads 160
+mpiexec -n 1 $D/bin/mpi --nx 400 --ny 600
+mpiexec -n 2 $D/bin/mpi --nx 400 --ny 600
+mpiexec -n 4 $D/bin/mpi --nx 400 --ny 600
+mpiexec -n 8 $D/bin/mpi --nx 400 --ny 600
+mpiexec -n 16 $D/bin/mpi --nx 400 --ny 600
+mpiexec -n 20 $D/bin/mpi --nx 400 --ny 600
+mpiexec -n 2 $D/bin/hybrid --nx 400 --ny 600 --threads 1
+mpiexec -n 2 $D/bin/hybrid --nx 400 --ny 600 --threads 2
+mpiexec -n 2 $D/bin/hybrid --nx 400 --ny 600 --threads 4
+mpiexec -n 2 $D/bin/hybrid --nx 400 --ny 600 --threads 8
+mpiexec -n 20 $D/bin/hybrid --nx 400 --ny 600 --threads 8
+$D/bin/seq --nx 800 --ny 1200
+$D/bin/openmp --nx 800 --ny 1200 --threads 1
+$D/bin/openmp --nx 800 --ny 1200 --threads 4
+$D/bin/openmp --nx 800 --ny 1200 --threads 8
+$D/bin/openmp --nx 800 --ny 1200 --threads 16
+$D/bin/openmp --nx 800 --ny 1200 --threads 32
+$D/bin/openmp --nx 800 --ny 1200 --threads 160
+mpiexec -n 1 $D/bin/mpi --nx 800 --ny 1200
+mpiexec -n 4 $D/bin/mpi --nx 800 --ny 1200
+mpiexec -n 8 $D/bin/mpi --nx 800 --ny 1200
+mpiexec -n 16 $D/bin/mpi --nx 800 --ny 1200
+mpiexec -n 20 $D/bin/mpi --nx 800 --ny 1200
+mpiexec -n 32 $D/bin/mpi --nx 800 --ny 1200
+mpiexec -n 4 $D/bin/hybrid --nx 800 --ny 1200 --threads 1
+mpiexec -n 4 $D/bin/hybrid --nx 800 --ny 1200 --threads 2
+mpiexec -n 4 $D/bin/hybrid --nx 800 --ny 1200 --threads 4
+mpiexec -n 4 $D/bin/hybrid --nx 800 --ny 1200 --threads 8
+mpiexec -n 20 $D/bin/hybrid --nx 800 --ny 1200 --threads 8
+$D/bin/seq --nx 20 --ny 20
+$D/bin/seq --nx 40 --ny 40
+
+GPU · 9 конфигураций
+D=results/stages_20261215_225911
+make -C $D/cuda_build ARCH=sm_60 HOST_COMP=mpicc
+gcc -std=c11 -O3 -Wall -Wextra $D/seq.c -o $D/bin/seq -lm
+
+$D/bin/seq --nx 80 --ny 80
+mpiexec -n 1 $D/cuda_build/build/poisson_cuda --nx 80 --ny 80
+mpiexec -n 2 $D/cuda_build/build/poisson_cuda --nx 80 --ny 80
+$D/bin/seq --nx 400 --ny 600
+mpiexec -n 1 $D/cuda_build/build/poisson_cuda --nx 400 --ny 600
+mpiexec -n 2 $D/cuda_build/build/poisson_cuda --nx 400 --ny 600
+$D/bin/seq --nx 800 --ny 1200
+mpiexec -n 1 $D/cuda_build/build/poisson_cuda --nx 800 --ny 1200
+mpiexec -n 2 $D/cuda_build/build/poisson_cuda --nx 800 --ny 1200
+
+6. Дополнение к пункту 10. Сетка 13000 × 19500
+
+Ниже приведены вызовы решателей внутри заданий LSF. Рабочие пути CPU
+заменены на имена из пункта 2. Для CPU выделялось 20 слотов на одном
+узле, для CUDA — 1 или 2 слота и столько же GPU, exclusive_process.
+Очередь normal, лимит 00:20. Переменные OpenMP задавались как в пункте 5.
+
+20 итераций, задания 1674815–1674820. Для каждой команды выполнены
+прогрев, три измерения и отдельный запуск с добавлением --profile.
+./build/seq --nx 13000 --ny 19500 --benchmark-iterations 20
+./build/omp --nx 13000 --ny 19500 --threads 160 --benchmark-iterations 20
+mpiexec -n 20 ./build/mpi --nx 13000 --ny 19500 --benchmark-iterations 20
+mpiexec -n 20 ./build/hybrid --nx 13000 --ny 19500 --threads 8 --benchmark-iterations 20
+mpiexec -n 1 ./stage4_cuda/build/poisson_cuda --nx 13000 --ny 19500 --benchmark-iterations 20
+mpiexec -n 2 ./stage4_cuda/build/poisson_cuda --nx 13000 --ny 19500 --benchmark-iterations 20
+
+100 итераций, задания 1674828–1674833. Один запуск без прогрева и профиля.
+Последовательное задание остановлено по лимиту времени, его замера нет.
+./build/seq --nx 13000 --ny 19500 --benchmark-iterations 100
+./build/omp --nx 13000 --ny 19500 --threads 160 --benchmark-iterations 100
+mpiexec -n 20 ./build/mpi --nx 13000 --ny 19500 --benchmark-iterations 100
+mpiexec -n 20 ./build/hybrid --nx 13000 --ny 19500 --threads 8 --benchmark-iterations 100
+mpiexec -n 1 ./stage4_cuda/build/poisson_cuda --nx 13000 --ny 19500 --benchmark-iterations 100
+mpiexec -n 2 ./stage4_cuda/build/poisson_cuda --nx 13000 --ny 19500 --benchmark-iterations 100

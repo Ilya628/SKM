@@ -1,0 +1,4811 @@
+[
+  {
+    "case": [
+      "seq",
+      13000,
+      19500,
+      1,
+      1
+    ],
+    "ranks": [
+      {
+        "rank": 0,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "build_problem.loop1": {
+            "seconds": 77.0336568,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 77.2523968,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 32.253036,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 3.43917012,
+            "calls": 1
+          },
+          "apply.loop1": {
+            "seconds": 36.7688541,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 49.6200454,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 8.90944481,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.49948287,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 131.617998,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 2.97297215,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.104270935,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 211.947729,
+            "calls": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": [
+      "openmp",
+      13000,
+      19500,
+      1,
+      160
+    ],
+    "ranks": [
+      {
+        "rank": 0,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "build_problem.loop1": {
+            "seconds": 2.87724018,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.88168502,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 2.29070163,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.172994137,
+            "calls": 1
+          },
+          "apply.loop1": {
+            "seconds": 2.46971869,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.38116074,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.38964367,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0960190296,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 10.960247,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 3.15420604,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.125595093,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 17.121881,
+            "calls": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": [
+      "mpi",
+      13000,
+      19500,
+      20,
+      1
+    ],
+    "ranks": [
+      {
+        "rank": 16,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.20925498,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00290608406,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 2.14576721e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.48050404,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.69278097,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.01885605,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.97573829,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.277553082,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.216238976,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0615696907,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.79461575,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05116677,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37749004,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0767350197,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.89555717,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0251410007,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000272035599,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0810279846,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.14309907,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.775445,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.236545086,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.0032081604,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.28746033e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 1.09672546e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 4.42371011,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 4.66357493,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.07531619,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.98875237,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.301965237,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.21132803,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0654973984,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.76393962,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.0534482,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37097812,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0751521587,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.9166739,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00402903557,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000122785568,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0782151222,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.144302845,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.803906,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 13,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.21500802,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00321388245,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.28746033e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 1.40666962e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.97519803,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 4.1935389,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.52382612,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.97358871,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.189615011,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.21289897,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0515310764,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.87897873,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04843426,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.39952826,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0764849186,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91747308,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00322890282,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00018119812,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.075633049,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.146306992,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.784384,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.228306055,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00281000137,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.66204214,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.89325786,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.83804917,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.96819353,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.299449921,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.212385178,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0649135113,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.79814553,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.03792763,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.3734262,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.07665205,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91394401,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00675702095,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000137090683,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0808768272,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.147578001,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7995968,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 0,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.237901926,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00272083282,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 7.86781311e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 5.49975705,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 5.74048185,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.000312805176,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.9675231,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.280467749,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.211896181,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0788276196,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.81916332,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.03975201,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.35686255,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0765609741,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91817284,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00252795219,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00013589859,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0829589367,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.148788929,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.8103569,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.235203028,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00335097313,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.69277191e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 8.10623169e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.77619886,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 4.01487708,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.72273302,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.96102023,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.276574373,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213703156,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0775880814,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.81134939,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04402876,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37045646,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0763640404,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91038585,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0103158951,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000166893005,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0843970776,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.149158001,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.807478,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.223273993,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00258398056,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 8.10623169e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 4.82871699,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 5.05467701,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.671344042,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.97225857,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.173366785,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213243008,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0575444698,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.88853884,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05813622,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.391752,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0762360096,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91844583,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00225687027,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 1.1920929e-06,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000108957291,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0795991421,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.149292946,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.796025,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.227311134,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00319719315,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 7.86781311e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.33821988,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.56881404,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.16085887,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.97014594,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.180846214,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.21364212,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0493619442,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.89814281,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04036093,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.40181398,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0767240524,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.92032981,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.000367879868,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 1.1920929e-06,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000113010406,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0817000866,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.149334908,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.799716,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 15,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.210767031,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00282597542,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 7.86781311e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.10855603,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.32225108,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.39151502,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.99067593,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.302707195,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.212231159,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.071611166,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.75851846,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05386376,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.36667657,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0747668743,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91834402,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00235486031,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 1.1920929e-06,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000118970871,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.081017971,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.149350882,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7838271,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 17,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.206920862,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00261497498,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.1920929e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 8.10623169e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.60897493,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.81860495,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.89109492,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.98163199,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.185775042,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213464975,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0405557156,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.88032484,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05898213,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.39409614,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0762069225,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91472602,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00597500801,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000128984451,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0841720104,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.149543047,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7799509,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 12,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.217200041,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00259208679,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.1920929e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.1920929e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.96046448e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.38726902,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.60715985,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.11283708,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.96908784,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.257917166,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213794947,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0764100552,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.81820226,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04410052,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37504244,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0765559673,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.918185,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00251507759,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.81469727e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000133037567,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0838620663,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.150568008,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7912729,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 18,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.205116987,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00312519073,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.38282776e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 1.00135803e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 4.37071609,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 4.57907796,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.12845516,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.97987556,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.309264421,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.212258816,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0480761528,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.78735995,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04487801,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37253594,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0768251419,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.90584087,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0148608685,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.81469727e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000123023987,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0848181248,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.150509119,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.778753,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.221896887,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00290608406,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 2.14576721e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.28746033e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.96046448e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.72310996,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.94802499,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.77625179,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.96933246,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.21656251,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.21232605,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0551087856,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.86258078,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05505586,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.38359952,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0764930248,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91231203,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0083899498,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000121116638,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0815289021,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.150794983,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7957828,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 19,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.202901125,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00249004364,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.09672546e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 5.38384008,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 5.58933401,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.116271019,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.98859668,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.207893133,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213203907,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0226180553,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.87513542,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05017495,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.39656854,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0768959522,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91894007,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0017619133,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000117063522,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0818719864,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.151270866,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7775869,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.232048988,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00312614441,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.09672546e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 1.40666962e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.12461495,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.35991597,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.3745501,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.9779613,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.156613111,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213593006,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0286741257,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.89953566,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05911732,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.4187839,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0768060684,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91682696,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0038728714,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000113010406,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0824708939,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.15150404,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.80668,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 11,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.218803167,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00310111046,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.90734863e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.21593475e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.21331,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.43531609,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.2858479,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.97862649,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.19617939,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213990211,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.039285183,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.88116145,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04517603,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.40019393,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.076458931,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.92060304,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.000101089478,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.81469727e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000115871429,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0826840401,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.151726961,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7936029,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.229861021,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00278401375,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 2.14576721e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.21593475e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.96046448e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 4.06238389,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 4.29512715,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.43772697,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.99456596,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.326099873,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.212223053,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0819709301,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.73236537,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05294275,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.35551977,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0752959251,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91860104,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00210094452,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000110864639,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0836789608,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.151940823,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.8055069,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 14,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.214508057,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00335097313,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.78813934e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 1.09672546e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 5.2882731,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 5.50625896,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.210654974,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.95787716,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.239177942,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.212532997,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0797054768,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.84516311,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.05018663,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37050033,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0759489536,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.90787387,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0128278732,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00017619133,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0916490555,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.153535128,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.7911601,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.233114004,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00270080566,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.42794704,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.66385794,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.07214308,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.98147583,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.302651644,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.21180892,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0834753513,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.76713967,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.04506016,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.36467957,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0747389793,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.90885091,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0118470192,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000178098679,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0898768902,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.154632807,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.8113451,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.224877119,
+            "calls": 1
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00276517868,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 2.14576721e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.52748704,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.75522995,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 1.97261405,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.95678568,
+            "calls": 43
+          },
+          "mpi.allreduce": {
+            "seconds": 0.27615571,
+            "calls": 63
+          },
+          "solve.loop1": {
+            "seconds": 0.213160038,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0756416321,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.81974936,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 4.03781414,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.37490249,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0768840313,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.91715813,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00354194641,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000117063522,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.088668108,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.156967163,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 15.805521,
+            "calls": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": [
+      "hybrid",
+      13000,
+      19500,
+      20,
+      8
+    ],
+    "ranks": [
+      {
+        "rank": 18,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.206310034,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.593509436,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00663685799,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.97130489,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.19489384,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.0926890373,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.6007266,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.174762964,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.401298285,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.74556112,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.79290605,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.2321744,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0773561001,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.68999696,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00854587555,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000109910965,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0732588768,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.143785,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1299238,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.229184151,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.555900812,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00717997551,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 2.00271606e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.77726793,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.02433896,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.286145926,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.68318129,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.16719389,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.441293001,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.68938208,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.77191186,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.23887372,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0747749805,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69425011,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00429391861,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000111103058,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0759940147,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.145166159,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.154206,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 0,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.239005089,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.756760359,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00660800934,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.31130219e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 1.50203705e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 3.06323195,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.31930995,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.000767946243,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.73774552,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.151808977,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.154231071,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.7277317,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.7746973,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.23951197,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0754630566,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69425488,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00428891182,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000136852264,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0835828781,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.145565033,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1642609,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.232488871,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.739431143,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00661683083,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 0,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 2.19345093e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.53761816,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.7873199,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.526364088,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.69960499,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.159213066,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.212392807,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.74928188,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.74524546,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.24431491,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0678448677,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69842887,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.000118970871,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000121116638,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0793268681,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.146057129,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.158298,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 11,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.220973969,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.51183176,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00693893433,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.09672546e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.96046448e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.70794415,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.94603705,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.355733156,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.57448268,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.165280104,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.39670682,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.81698751,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.8204248,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.26725721,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.065169096,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69285798,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0056848526,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000267028809,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0976638794,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.146836042,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.147162,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.233952999,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.62153554,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.0070939064,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.09672546e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.70135307,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.95303392,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.362175941,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.66590691,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.170889854,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.252292156,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.85270405,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.74231434,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.24911189,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0633790493,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.687536,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0110089779,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00014591217,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0847439766,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.147222996,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1609881,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 12,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.218852043,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.515680552,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00671887398,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.90734863e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.1920929e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.84771323,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.08375502,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.216142893,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.68826342,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.15492487,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.475322247,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.71005201,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.79201531,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.23881888,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0415987968,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69567299,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00287294388,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000151872635,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0832309723,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.147293806,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1457489,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.225579023,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.583669186,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00661587715,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.1920929e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 2.19345093e-05,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.64843202,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.89129806,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.415562153,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.72001314,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.151530027,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.212700605,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.84239578,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.78249788,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.24679828,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0776998997,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69298387,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00556182861,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000118017197,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0796949863,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.147293091,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1527071,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.231278896,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.581943274,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.0071349144,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 0.0273661613,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.84996104,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.12585211,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.186153889,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.65941501,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.164361,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.286286592,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.82308054,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.80220962,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.24954796,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.050853014,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69433999,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00420689583,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.96046448e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000164031982,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0835371017,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.148478985,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1590421,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 15,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.212362051,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.69665432,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.0848059654,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 2.14576721e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.50203705e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.96046448e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.65963602,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.96693206,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.326158047,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.65166473,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.148697853,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.253155231,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.71208906,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.80023742,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.29236865,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0611569881,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69344592,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00509977341,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000150918961,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0847170353,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.148568869,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.140214,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 14,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.215339899,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.528728008,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00666093826,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.98803782,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.22049403,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.0759267807,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.58337593,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.166975021,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.273088217,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.90858984,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.83242941,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.25577569,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0685369968,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69821286,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.000331878662,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000180006027,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.077835083,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.148990154,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1439669,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.236969948,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.568455219,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00683283806,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.21593475e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.96525884,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.21973491,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.0985209942,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.70566034,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.174304962,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.281493664,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.77712965,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.81004977,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.22075105,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0809059143,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.6823802,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0161669254,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000121116638,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0855138302,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.149791956,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1666028,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.223672152,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.53614831,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00669693947,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.98962402,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.23067808,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.0743069649,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.72232676,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.161149025,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.190613985,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.8600204,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.79565167,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.26416183,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0886719227,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69758797,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.000955820084,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000152826309,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0845348835,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.150695086,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1542339,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 17,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.207849026,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.556623459,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00662994385,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.90734863e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.40666962e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.58657503,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.8112452,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.477401972,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.58962703,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.148629904,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.416023016,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.71963787,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.83292603,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.27146316,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0820331573,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.6941092,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00443291664,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00016283989,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0878300667,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.150973082,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1381741,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 19,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.203739882,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.50143218,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.0066678524,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.50203705e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 7.15255737e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.97321105,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.19381094,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.0907318592,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.72666121,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.194088221,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.316733599,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.73864865,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.82470918,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.26466918,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.052093029,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69783521,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.000710964203,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000231027603,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0901708603,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.151674032,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1347718,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.23613596,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.511795759,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00676083565,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 1.90734863e-06,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 2.19345093e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.62768984,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.88070297,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.436146021,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.76171255,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.157588959,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.326960802,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.73522592,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.7852354,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.25980163,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0800089836,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69382095,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00472283363,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 3.09944153e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00012588501,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0848469734,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.152334213,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.167737,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.222208977,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.646458864,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00675392151,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.59740448e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.88614416,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.12568307,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.177708864,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.682266,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.16088295,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.273304462,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.75105619,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.78988385,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.2619009,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0529439449,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69749403,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00104999542,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.00014591217,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0872919559,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.153048992,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1549971,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.227504015,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.456816912,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.0071349144,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 1.40666962e-05,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 8.10623169e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.71783686,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.96314716,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.34563899,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.67294264,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.161809921,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.425967216,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.74574161,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.82258701,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.25180674,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0816421509,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69731402,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00122904778,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 9.53674316e-07,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000168085098,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0870389938,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.153148174,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1604891,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 13,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.215069771,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.504541159,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00663995743,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 2.14576721e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.78781796,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 3.01971602,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.276158094,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.73395491,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.151729822,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.260181427,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.74879074,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.80742788,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.31961703,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0894830227,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.69340611,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.00513601303,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000131130219,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0912299156,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.156305075,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.1507339,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 16,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init_thread": {
+            "seconds": 0.210832834,
+            "calls": 1
+          },
+          "mpi.allreduce": {
+            "seconds": 0.463624716,
+            "calls": 65
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00717997551,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 1.90734863e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 9.53674316e-07,
+            "calls": 2
+          },
+          "mpi.type_vector": {
+            "seconds": 0.077324152,
+            "calls": 1
+          },
+          "mpi.type_commit": {
+            "seconds": 9.05990601e-06,
+            "calls": 1
+          },
+          "build_problem.loop1": {
+            "seconds": 2.47201395,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 2.7774291,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.514101982,
+            "calls": 1
+          },
+          "dot.loop1": {
+            "seconds": 1.56500721,
+            "calls": 43
+          },
+          "solve.loop1": {
+            "seconds": 0.149055958,
+            "calls": 1
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.547857761,
+            "calls": 84
+          },
+          "apply.loop1": {
+            "seconds": 1.74656892,
+            "calls": 21
+          },
+          "solve.loop2": {
+            "seconds": 3.82231879,
+            "calls": 20
+          },
+          "solve.loop3": {
+            "seconds": 1.23169518,
+            "calls": 20
+          },
+          "solve.loop4": {
+            "seconds": 0.0896890163,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 9.68116713,
+            "calls": 1
+          },
+          "mpi.reduce": {
+            "seconds": 0.0173749924,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.type_free": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000113010406,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0867221355,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.157621145,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 13.147706,
+            "calls": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": [
+      "cuda",
+      13000,
+      19500,
+      1,
+      1
+    ],
+    "ranks": [
+      {
+        "rank": 0,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.0903060436,
+            "calls": 1
+          },
+          "mpi.comm_split_type": {
+            "seconds": 0.000732898712,
+            "calls": 1
+          },
+          "mpi.allgather": {
+            "seconds": 5.98430634e-05,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000665903091,
+            "calls": 2
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00132799149,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 4.05311584e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 5.00679016e-06,
+            "calls": 2
+          },
+          "mpi.reduce": {
+            "seconds": 2.78949738e-05,
+            "calls": 3
+          },
+          "gpu.coefficients_kernel": {
+            "seconds": 0.0243694077,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 0.281840086,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.86102295e-06,
+            "calls": 1
+          },
+          "gpu.initialize_kernel": {
+            "seconds": 0.0260031681,
+            "calls": 1
+          },
+          "gpu.dot_kernel": {
+            "seconds": 0.15383712,
+            "calls": 21
+          },
+          "gpu.reduce_kernel": {
+            "seconds": 0.00210380799,
+            "calls": 126
+          },
+          "gpu.copy_d2h": {
+            "seconds": 0.000964403152,
+            "calls": 42
+          },
+          "mpi.allreduce": {
+            "seconds": 0.000108242035,
+            "calls": 42
+          },
+          "gpu.apply_kernel": {
+            "seconds": 0.445710369,
+            "calls": 21
+          },
+          "gpu.update_kernel": {
+            "seconds": 0.726068668,
+            "calls": 20
+          },
+          "gpu.direction_kernel": {
+            "seconds": 0.255482782,
+            "calls": 20
+          },
+          "gpu.residual_kernel": {
+            "seconds": 0.00716534424,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 1.62109804,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.0139329433,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.0622050762,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 1.96531391,
+            "calls": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": [
+      "cuda",
+      13000,
+      19500,
+      2,
+      1
+    ],
+    "ranks": [
+      {
+        "rank": 0,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.0654699802,
+            "calls": 1
+          },
+          "mpi.comm_split_type": {
+            "seconds": 0.000639915466,
+            "calls": 1
+          },
+          "mpi.allgather": {
+            "seconds": 0.00221991539,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000375032425,
+            "calls": 2
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00153589249,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 4.05311584e-06,
+            "calls": 2
+          },
+          "mpi.reduce": {
+            "seconds": 0.000111103058,
+            "calls": 3
+          },
+          "gpu.coefficients_kernel": {
+            "seconds": 0.0117111998,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 0.22817111,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 0.00114989281,
+            "calls": 1
+          },
+          "gpu.initialize_kernel": {
+            "seconds": 0.01257936,
+            "calls": 1
+          },
+          "gpu.dot_kernel": {
+            "seconds": 0.0760325761,
+            "calls": 21
+          },
+          "gpu.reduce_kernel": {
+            "seconds": 0.001439328,
+            "calls": 126
+          },
+          "gpu.copy_d2h": {
+            "seconds": 0.00115656853,
+            "calls": 63
+          },
+          "mpi.allreduce": {
+            "seconds": 0.0355401039,
+            "calls": 42
+          },
+          "gpu.pack_kernel": {
+            "seconds": 0.000380607994,
+            "calls": 21
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.0107185841,
+            "calls": 84
+          },
+          "gpu.copy_h2d": {
+            "seconds": 0.000788927078,
+            "calls": 21
+          },
+          "gpu.unpack_kernel": {
+            "seconds": 0.000372767994,
+            "calls": 21
+          },
+          "gpu.apply_kernel": {
+            "seconds": 0.210158625,
+            "calls": 21
+          },
+          "gpu.update_kernel": {
+            "seconds": 0.34724563,
+            "calls": 20
+          },
+          "gpu.direction_kernel": {
+            "seconds": 0.126202305,
+            "calls": 20
+          },
+          "gpu.residual_kernel": {
+            "seconds": 0.00353497601,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 0.829343081,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.00766205788,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.0389890671,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 1.09778309,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "detailed": true,
+        "benchmark_iterations": 20,
+        "sections": {
+          "mpi.init": {
+            "seconds": 0.0640819073,
+            "calls": 1
+          },
+          "mpi.comm_split_type": {
+            "seconds": 0.00107288361,
+            "calls": 1
+          },
+          "mpi.allgather": {
+            "seconds": 0.000104904175,
+            "calls": 1
+          },
+          "mpi.comm_free": {
+            "seconds": 0.000545024872,
+            "calls": 2
+          },
+          "mpi.cart_create": {
+            "seconds": 0.00129580498,
+            "calls": 1
+          },
+          "mpi.cart_coords": {
+            "seconds": 5.00679016e-06,
+            "calls": 1
+          },
+          "mpi.cart_shift": {
+            "seconds": 4.05311584e-06,
+            "calls": 2
+          },
+          "mpi.reduce": {
+            "seconds": 0.000117778778,
+            "calls": 3
+          },
+          "gpu.coefficients_kernel": {
+            "seconds": 0.0127018242,
+            "calls": 1
+          },
+          "initialization": {
+            "seconds": 0.227900982,
+            "calls": 1
+          },
+          "mpi.barrier": {
+            "seconds": 2.19345093e-05,
+            "calls": 1
+          },
+          "gpu.initialize_kernel": {
+            "seconds": 0.0136970243,
+            "calls": 1
+          },
+          "gpu.dot_kernel": {
+            "seconds": 0.0767005756,
+            "calls": 21
+          },
+          "gpu.reduce_kernel": {
+            "seconds": 0.001449856,
+            "calls": 126
+          },
+          "gpu.copy_d2h": {
+            "seconds": 0.00127339363,
+            "calls": 63
+          },
+          "mpi.allreduce": {
+            "seconds": 0.000333070755,
+            "calls": 42
+          },
+          "gpu.pack_kernel": {
+            "seconds": 0.000440319996,
+            "calls": 21
+          },
+          "mpi.sendrecv": {
+            "seconds": 0.00128102303,
+            "calls": 84
+          },
+          "gpu.copy_h2d": {
+            "seconds": 0.00124716759,
+            "calls": 21
+          },
+          "gpu.unpack_kernel": {
+            "seconds": 0.000465119999,
+            "calls": 21
+          },
+          "gpu.apply_kernel": {
+            "seconds": 0.211885056,
+            "calls": 21
+          },
+          "gpu.update_kernel": {
+            "seconds": 0.378127293,
+            "calls": 20
+          },
+          "gpu.direction_kernel": {
+            "seconds": 0.135383935,
+            "calls": 20
+          },
+          "gpu.residual_kernel": {
+            "seconds": 0.00358041596,
+            "calls": 1
+          },
+          "solve": {
+            "seconds": 0.829354048,
+            "calls": 1
+          },
+          "output": {
+            "seconds": 0,
+            "calls": 1
+          },
+          "mpi.finalize": {
+            "seconds": 0.00854706764,
+            "calls": 1
+          },
+          "finalization": {
+            "seconds": 0.0398161411,
+            "calls": 1
+          },
+          "program_total": {
+            "seconds": 1.09714198,
+            "calls": 1
+          }
+        }
+      }
+    ]
+  }
+]
